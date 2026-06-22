@@ -1,4 +1,4 @@
-# satellite-gif
+# Zoom From The Moon
 
 Generate a "from space, zoom to an address" animated GIF for any location —
 **entirely in your browser**, fully free stack, no paid API keys, no backend.
