@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>satellite-gif</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 720px;
+        margin: 3rem auto;
+        padding: 0 1rem;
+        background: #0b1120;
+        color: #e6edf3;
+      }
+      h1 { font-weight: 600; }
+      .row { display: flex; gap: 0.5rem; align-items: center; margin: 0.75rem 0; }
+      input {
+        flex: 1;
+        min-width: 0;
+        padding: 0.6rem 0.8rem;
+        border-radius: 8px;
+        border: 1px solid #30363d;
+        background: #161b22;
+        color: #e6edf3;
+        font-size: 1rem;
+      }
+      label.field {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        color: #8b949e;
+        font-size: 0.9rem;
+      }
+      button {
+        padding: 0.6rem 1.2rem;
+        border-radius: 8px;
+        border: 0;
+        background: #2f81f7;
+        color: #fff;
+        font-size: 1rem;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      button:disabled { opacity: 0.5; cursor: default; }
+      #go { width: 100%; margin-top: 0.5rem; padding: 0.75rem; font-weight: 600; }
+      #status { min-height: 1.4rem; color: #8b949e; margin-top: 0.5rem; }
+      img, video { width: 100%; border-radius: 10px; margin-top: 1rem; }
+      a { color: #2f81f7; }
+      #map {
+        height: 360px;
+        border-radius: 10px;
+        margin: 0.5rem 0;
+        border: 1px solid #30363d;
+      }
+      .hint { color: #8b949e; font-size: 0.9rem; margin: 0 0 0.5rem; }
+      #selection { min-height: 1.2rem; color: #6ee7b7; margin: 0.25rem 0 0; }
+      #encoding-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 10000; /* above the capture stage (9999) */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        background: rgba(11, 17, 32, 0.92);
+        color: #e6edf3;
+        font-size: 1.05rem;
+      }
+      #encoding-loader.hidden { display: none; }
+      #encoding-loader .spinner {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: 4px solid #30363d;
+        border-top-color: #2f81f7;
+        animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+  </head>
+  <body>
+    <h1>🛰️ Space-to-address zoom</h1>
+    <p>Find a location, check the pin on the map, fine-tune it, then generate a
+      space-to-target zoom. Everything runs in your browser: it geocodes
+      (OpenStreetMap), records a MapLibre globe zoom via screen capture, and
+      encodes a GIF — no server. When prompted, share <strong>this tab</strong>.</p>
+
+    <section id="selector">
+      <form id="locate-form" class="row">
+        <input id="address" placeholder="e.g. Eiffel Tower, Paris" autofocus />
+        <button id="locate" type="submit">Show on map</button>
+      </form>
+      <div class="row">
+        <label class="field">Lat
+          <input id="lat" type="number" step="any" min="-90" max="90" placeholder="latitude" />
+        </label>
+        <label class="field">Lng
+          <input id="lng" type="number" step="any" min="-180" max="180" placeholder="longitude" />
+        </label>
+      </div>
+      <p class="hint">Drag the marker or click the map to fine-tune the location.</p>
+      <div id="map"></div>
+      <div id="selection"></div>
+    </section>
+
+    <button id="go" type="button" disabled>Generate</button>
+    <div id="status"></div>
+    <div id="result"></div>
+
+    <div id="encoding-loader" class="hidden" role="status" aria-live="polite">
+      <div class="spinner"></div>
+      <p id="encoding-text">Generating GIF…</p>
+    </div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+    <script src="vendor/gif.js"></script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "satellite-gif",
+  "version": "0.1.0",
+  "description": "Generate a space-to-address zoom GIF entirely in the browser (MapLibre + getDisplayMedia + gif.js); served as static files",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
